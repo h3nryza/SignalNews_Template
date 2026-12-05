@@ -1,0 +1,91 @@
+name: Release
+
+# Conventional commits on main drive the version (see CONTRIBUTING.md). This workflow only tags and
+# writes the release notes. The container image is built, scanned and published by the separate
+# h3nryza/SignalNewsDocker repository, which picks up new release tags from here.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Run semantic-release with --dry-run and print the next version. Nothing is tagged or pushed
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  test:
+    name: Test
+    # Skipped in the template repository itself; runs in every repository created from it.
+    if: github.repository != 'h3nryza/SignalNews_Template'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm test
+
+  release:
+    name: Semantic release
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write       # create the tag and the GitHub release
+      issues: write         # release comments
+      pull-requests: write  # release comments
+    outputs:
+      new_release_published: ${{ steps.semantic.outputs.new_release_published }}
+      new_release_version: ${{ steps.semantic.outputs.new_release_version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - id: semantic
+        uses: cycjimmy/semantic-release-action@ad51787758d9654d5a75150a89a6fa9b3ccef95e # v8.1.4
+        with:
+          dry_run: ${{ inputs.dry_run == true }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Print the next version
+        if: inputs.dry_run == true
+        env:
+          PUBLISHED: ${{ steps.semantic.outputs.new_release_published }}
+          NEXT: ${{ steps.semantic.outputs.new_release_version }}
+        run: |
+          if [ "$PUBLISHED" = "true" ]; then msg="Dry run: the next release would be v${NEXT}"; else msg="Dry run: no release-worthy commits since the last tag"; fi
+          echo "$msg"
+          echo "### $msg" >> "$GITHUB_STEP_SUMMARY"
+
+      # Optional fast path: tell SignalNewsDocker a release exists so it builds straight away. Without the
+      # DOCKER_REPO_TOKEN secret (a fine-grained token with Contents: write on SignalNewsDocker) this is
+      # skipped and SignalNewsDocker's daily check picks the tag up instead.
+      - name: Notify SignalNewsDocker
+        if: steps.semantic.outputs.new_release_published == 'true' && inputs.dry_run != true
+        env:
+          GH_TOKEN: ${{ secrets.DOCKER_REPO_TOKEN }}
+          VERSION: ${{ steps.semantic.outputs.new_release_version }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then echo "DOCKER_REPO_TOKEN not set; SignalNewsDocker will pick up v${VERSION} on its daily check."; exit 0; fi
+          gh api repos/h3nryza/SignalNewsDocker/dispatches -f event_type=signalnews-release -F "client_payload[ref]=v${VERSION}"

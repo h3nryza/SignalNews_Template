@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en" xml:base="https://blog.example.org/">
+  <title>Example Blog</title>
+  <link href="https://blog.example.org/" rel="alternate"/>
+  <link href="https://blog.example.org/atom.xml" rel="self"/>
+  <id>tag:blog.example.org,2026:feed</id>
+  <updated>2026-12-03T10:00:00Z</updated>
+  <entry>
+    <title type="html">Shipping &lt;em&gt;v2&lt;/em&gt;</title>
+    <link rel="alternate" type="text/html" href="posts/shipping-v2"/>
+    <link rel="replies" href="posts/shipping-v2/comments"/>
+    <id>tag:blog.example.org,2026:shipping-v2</id>
+    <published>2026-12-02T09:15:00Z</published>
+    <updated>2026-12-03T10:00:00Z</updated>
+    <author><name>Sam Dev</name></author>
+    <category term="release"/>
+    <summary>We shipped version two.</summary>
+    <content type="html">&lt;p&gt;We shipped version two today with many improvements across the board and a lot of internal clean-up that makes everything faster.&lt;/p&gt;&lt;img src="https://blog.example.org/i/v2.png"&gt;</content>
+  </entry>
+  <entry>
+    <title>Second post</title>
+    <link href="https://blog.example.org/posts/second"/>
+    <id>tag:blog.example.org,2026:second</id>
+    <updated>2026-12-01T09:15:00Z</updated>
+    <summary type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml"><p>XHTML summary</p></div></summary>
+  </entry>
+</feed>

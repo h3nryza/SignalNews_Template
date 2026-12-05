@@ -1,0 +1,11 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "JSON Feed Blog",
+  "home_page_url": "https://json.example.com/",
+  "feed_url": "https://json.example.com/feed.json",
+  "language": "en",
+  "items": [
+    { "id": "1", "url": "https://json.example.com/one", "title": "JSON one", "content_html": "<p>Hello from JSON Feed with enough words to be stored as content body text here and there and everywhere around.</p>", "summary": "Hello summary", "image": "https://json.example.com/one.jpg", "date_published": "2026-12-03T05:00:00Z", "authors": [{ "name": "Jo" }], "tags": ["a", "b"] },
+    { "id": "2", "url": "/two", "title": "JSON two", "content_text": "Plain text body", "date_published": "2026-12-02T05:00:00Z" }
+  ]
+}

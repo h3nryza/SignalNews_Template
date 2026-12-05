@@ -1,0 +1,51 @@
+/* Privacy choice bar (js/consent.js). Non-modal: fixed, never locks scroll, never covers the page with a scrim.
+   Phone: a sheet at the bottom, above the tab bar or builder action bar and the safe area.
+   Wider: a compact card at the bottom left, clear of the reader's rail.
+   Tokens only. "Allow" and "No thanks" are the same component at the same size and weight on purpose. */
+
+.consent {
+  --consent-lift: 0px; /* room taken by a fixed bar at the bottom of the page */
+  position: fixed; z-index: 60;
+  left: max(var(--sp-3), var(--safe-left)); right: max(var(--sp-3), var(--safe-right));
+  bottom: calc(var(--consent-lift) + var(--safe-bottom) + var(--sp-3));
+  display: grid; gap: var(--sp-3);
+  padding: var(--sp-4);
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--border-strong); border-radius: var(--r-lg);
+  box-shadow: var(--shadow-3);
+  animation: consent-in var(--dur-2) var(--ease-out);
+}
+.consent:focus { outline: none; }
+.consent:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.consent__text { font-size: var(--fs-md); line-height: 1.45; max-width: 60ch; }
+.consent__actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); }
+.consent__btn { width: 100%; }
+.consent__link {
+  display: inline-flex; align-items: center; justify-self: start; min-height: var(--tap);
+  margin: calc(var(--sp-2) * -1) 0 calc(var(--sp-2) * -1) calc(var(--sp-2) * -1); padding: 0 var(--sp-2);
+  font-size: var(--fs-sm); font-weight: var(--fw-550); border-radius: var(--r-sm);
+}
+
+/* phone: sit above whatever is fixed to the bottom edge */
+@media (max-width: 699.98px) {
+  :root:has(.tabbar) .consent { --consent-lift: var(--tabbar-h, 58px); }
+  :root:has(.tabbar).has-mini .consent { --consent-lift: calc(var(--tabbar-h, 58px) + 84px); }
+  :root:has(.actionbar) .consent { --consent-lift: 68px; }
+}
+
+/* tablet and up: compact card, bottom left, right of the rail on the reader */
+@media (min-width: 700px) {
+  .consent {
+    right: auto; width: 23rem; max-width: calc(100vw - 2 * var(--sp-4));
+    left: calc(var(--rail-w, 0px) + var(--sp-4)); bottom: calc(var(--safe-bottom) + var(--sp-4));
+  }
+}
+
+/* a toast never lands on the bar: it moves up while the bar is open (the bar spans or crowds the toast's spot below 1100px) */
+@media (max-width: 1099.98px) {
+  html.has-consent .toast-region { bottom: calc(var(--consent-top, 0px) + var(--sp-3)) !important; }
+}
+
+@keyframes consent-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .consent { animation: none; } }

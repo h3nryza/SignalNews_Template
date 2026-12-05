@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Example News</title>
+    <link>https://news.example.com/</link>
+    <language>en-ZA</language>
+    <item>
+      <title><![CDATA[Rand firms &amp; JSE rallies]]></title>
+      <link>/2026/12/03/rand-firms?utm_source=rss&amp;utm_medium=feed&amp;id=7&amp;fbclid=abc</link>
+      <guid isPermaLink="false">post-1001</guid>
+      <pubDate>Thu, 03 Dec 2026 08:30:00 +0200</pubDate>
+      <dc:creator><![CDATA[Thandi Nkosi]]></dc:creator>
+      <category>Markets</category>
+      <description><![CDATA[<p>The rand gained &amp;amp; the JSE rose on <b>Thursday</b>.</p><img src="/img/inline.jpg">]]></description>
+      <content:encoded><![CDATA[<p>The rand gained and the JSE rose on Thursday after the central bank held rates. Analysts said markets had priced in the decision well in advance and expected volatility to ease through the holiday period, with currency traders watching US data closely for further direction.</p><script>alert(1)</script><p><img src="/img/full.jpg" alt="chart"></p>]]></content:encoded>
+      <media:thumbnail url="https://news.example.com/img/thumb.jpg" width="144" height="81"/>
+    </item>
+    <item>
+      <title>No date item</title>
+      <link>https://news.example.com/2026/12/03/no-date</link>
+      <description>Plain &lt;em&gt;escaped&lt;/em&gt; text &amp;#8211; with entity &amp;copy; and nbsp&amp;nbsp;here.</description>
+      <enclosure url="https://news.example.com/img/enc.png" type="image/png" length="123"/>
+    </item>
+    <item>
+      <title>Future dated</title>
+      <link>https://news.example.com/2026/12/03/future</link>
+      <pubDate>Wed, 01 Jan 2031 00:00:00 GMT</pubDate>
+      <description>From the future.</description>
+    </item>
+    <item>
+      <title>Sponsored: buy things</title>
+      <link>https://news.example.com/2026/12/03/sponsored</link>
+      <pubDate>Thu, 03 Dec 2026 07:00:00 GMT</pubDate>
+      <description>A sponsored post about AI and LLM products.</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,132 @@
+/* SignalNews design tokens - see DESIGN.md ("Departure hall"). Variable NAMES are a contract
+   shared by app.css, builder.css and news.css; values may be tuned. Colours are authored in
+   OKLCH and stored as hex; contrast ratios are listed in DESIGN.md. */
+
+/* Source Sans 3 (UI, headlines) and Source Serif 4 (reading), Adobe's matched pair, variable,
+   subset to Latin + Latin Extended with every OpenType feature the UI uses (tnum, case, frac). */
+@font-face {
+  font-family: 'Source Sans 3';
+  src: url('../fonts/source-sans-3.woff2') format('woff2');
+  font-weight: 200 900; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Source Sans 3';
+  src: url('../fonts/source-sans-3-italic.woff2') format('woff2');
+  font-weight: 200 900; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  src: url('../fonts/source-serif-4.woff2') format('woff2');
+  font-weight: 200 900; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  src: url('../fonts/source-serif-4-italic.woff2') format('woff2');
+  font-weight: 200 900; font-style: italic; font-display: swap;
+}
+/* metric-matched fallbacks: no reflow when the web fonts swap in */
+@font-face {
+  font-family: 'Source Sans 3 Fallback'; src: local('Arial'), local('Helvetica Neue'), local('Helvetica');
+  size-adjust: 91%; ascent-override: 110%; descent-override: 36%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Source Serif 4 Fallback'; src: local('Georgia'), local('Times New Roman');
+  size-adjust: 97%; ascent-override: 106%; descent-override: 34%; line-gap-override: 0%;
+}
+
+:root {
+  color-scheme: light;
+
+  /* type: one sans for every UI role and headline, one serif for long reading */
+  --font-ui: 'Source Sans 3', 'Source Sans 3 Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-head: var(--font-ui);
+  --font-read: 'Source Serif 4', 'Source Serif 4 Fallback', 'Iowan Old Style', Charter, Georgia, serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace;
+  /* fixed rem scale. Source Sans 3 has a small x-height (0.478 em), so UI steps sit a little
+     larger than a typical system scale: 13 / 14 / 15 / 16 / 19 / 23 / 30 / 40 px */
+  --fs-xs: 0.8125rem; --fs-sm: 0.875rem; --fs-md: 0.9375rem; --fs-base: 1rem;
+  --fs-lg: 1.1875rem; --fs-xl: 1.4375rem; --fs-2xl: 1.875rem; --fs-3xl: 2.5rem;
+  --lh-tight: 1.2; --lh-ui: 1.4; --lh-read: 1.65;
+  --measure: 68ch;
+  /* weights are tokens so the dark theme can lighten them (see below) */
+  --fw-420: 420; --fw-450: 450; --fw-500: 500; --fw-550: 550; --fw-600: 600; --fw-650: 650; --fw-700: 700;
+  --read-weight: 400;
+  --track-ui: 0em; --track-head: -0.008em; --track-display: -0.018em; --track-caps: 0.07em;
+
+  /* space (4px base) */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px;
+  --sp-6: 24px; --sp-8: 32px; --sp-10: 40px; --sp-12: 48px; --sp-16: 64px;
+
+  /* radius: signage corners, crisp not soft */
+  --r-sm: 4px; --r-md: 6px; --r-lg: 10px; --r-pill: 999px;
+
+  /* light, "day concourse": platform-grey ground, white timetable sheets, quiet neutral
+     furniture (rail, top bars, tab bar) and one station blue for actions, selection and markers */
+  --bg: #eff1f4; --surface: #ffffff; --surface-sunk: #e7eaed; --surface-hover: #f4f6f8;
+  --rail: #e9ebee; --rail-2: #dfe2e6; --rail-text: #1b1f24; --rail-text-2: #555b63; --rail-current: #dce6fb; --rail-current-text: #12409f;
+  --text: #13161b; --text-2: #41454c; --text-3: #5b5f67; --border: #dde0e4; --border-strong: #c4c8cc; --border-input: #7b8187;
+  --accent: #1b4fc3; --accent-hover: #0e3daa; --accent-text: #ffffff; --accent-soft: #e2edff; --accent-ink: #1548bc;
+  --ok: #1d7339; --ok-soft: #dff6e2; --warn: #905211; --warn-soft: #ffedd3; --bad: #b32322; --bad-soft: #ffe7e4; --info: #00678a; --info-soft: #def2fc;
+  --focus: #1b4fc3; --focus-on-rail: #1b4fc3; --selection: #c9dafc; --scrim: rgb(12 14 18 / 0.45);
+  --ink: #14161a; --ink-2: #282c30; --ink-text: #f0f2f4; --ink-text-2: #b3b8be;
+  --brand-tile: #14161a; --brand-ink: #f0f2f4; --brand-dot: #6f9cff;
+  --rail-edge: #d3d7dc;
+
+  --shadow-1: 0 1px 2px rgb(20 22 26 / 0.07), 0 1px 1px rgb(20 22 26 / 0.04);
+  --shadow-2: 0 4px 16px rgb(20 22 26 / 0.10), 0 1px 3px rgb(20 22 26 / 0.06);
+  --shadow-3: 0 16px 48px rgb(20 22 26 / 0.18), 0 4px 12px rgb(20 22 26 / 0.08);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-1: 150ms; --dur-2: 220ms;
+
+  --tap: 44px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+/* dark, "night platform": the boards go dark and departure yellow becomes the light that
+   marks actions, the current view and unread stories. Its own palette, not an inversion. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0f1113; --surface: #16181c; --surface-sunk: #0a0c0f; --surface-hover: #1f2225;
+    --rail: #07080a; --rail-2: #1c1e22; --rail-text: #e9ebee; --rail-text-2: #aaaeb4; --rail-current: #f7cd3a; --rail-current-text: #13110d;
+    --text: #e9ebee; --text-2: #bdc1c6; --text-3: #9da2a8; --border: #2b2e32; --border-strong: #41454a; --border-input: #70757c;
+    --accent: #f7cd3a; --accent-hover: #fddc5b; --accent-text: #13110d; --accent-soft: #372d0c; --accent-ink: #f8d14f;
+    --ok: #75d291; --ok-soft: #192f1f; --warn: #f2a866; --warn-soft: #3b2612; --bad: #fb817a; --bad-soft: #40201d; --info: #84c5e4; --info-soft: #152c37;
+    --focus: #7fb7ff; --focus-on-rail: #7fb7ff; --selection: #5d4b0c; --scrim: rgb(0 0 0 / 0.62);
+    --ink: #24272a; --ink-2: #35383d; --ink-text: #edeff1; --ink-text-2: #b3b8be;
+    --brand-tile: #f7cd3a; --brand-ink: #13110d; --brand-dot: #13110d;
+    --rail-edge: transparent;
+    --shadow-1: 0 1px 2px rgb(0 0 0 / 0.45);
+    --shadow-2: 0 4px 16px rgb(0 0 0 / 0.5), 0 1px 3px rgb(0 0 0 / 0.4);
+    --shadow-3: 0 16px 48px rgb(0 0 0 / 0.65), 0 4px 12px rgb(0 0 0 / 0.4);
+    /* type on a dark ground: light text halates and reads heavier, so every weight above
+       regular drops a step, small text opens up and the reading column gets more leading */
+    --fw-420: 400; --fw-450: 420; --fw-500: 480; --fw-550: 530; --fw-600: 580; --fw-650: 625; --fw-700: 670;
+    --track-ui: 0.008em; --track-head: -0.004em; --track-display: -0.012em;
+    --lh-read: 1.72; --read-weight: 380;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f1113; --surface: #16181c; --surface-sunk: #0a0c0f; --surface-hover: #1f2225;
+  --rail: #07080a; --rail-2: #1c1e22; --rail-text: #e9ebee; --rail-text-2: #aaaeb4; --rail-current: #f7cd3a; --rail-current-text: #13110d;
+  --text: #e9ebee; --text-2: #bdc1c6; --text-3: #9da2a8; --border: #2b2e32; --border-strong: #41454a; --border-input: #70757c;
+  --accent: #f7cd3a; --accent-hover: #fddc5b; --accent-text: #13110d; --accent-soft: #372d0c; --accent-ink: #f8d14f;
+  --ok: #75d291; --ok-soft: #192f1f; --warn: #f2a866; --warn-soft: #3b2612; --bad: #fb817a; --bad-soft: #40201d; --info: #84c5e4; --info-soft: #152c37;
+  --focus: #7fb7ff; --focus-on-rail: #7fb7ff; --selection: #5d4b0c; --scrim: rgb(0 0 0 / 0.62);
+  --ink: #24272a; --ink-2: #35383d; --ink-text: #edeff1; --ink-text-2: #b3b8be;
+  --brand-tile: #f7cd3a; --brand-ink: #13110d; --brand-dot: #13110d;
+    --rail-edge: transparent;
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.45);
+  --shadow-2: 0 4px 16px rgb(0 0 0 / 0.5), 0 1px 3px rgb(0 0 0 / 0.4);
+  --shadow-3: 0 16px 48px rgb(0 0 0 / 0.65), 0 4px 12px rgb(0 0 0 / 0.4);
+  /* type on a dark ground: light text halates and reads heavier, so every weight above
+     regular drops a step, small text opens up and the reading column gets more leading */
+  --fw-420: 400; --fw-450: 420; --fw-500: 480; --fw-550: 530; --fw-600: 580; --fw-650: 625; --fw-700: 670;
+  --track-ui: 0.008em; --track-head: -0.004em; --track-display: -0.012em;
+  --lh-read: 1.72; --read-weight: 380;
+}

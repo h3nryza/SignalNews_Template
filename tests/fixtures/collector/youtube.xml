@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom">
+ <link rel="self" href="http://www.youtube.com/feeds/videos.xml?channel_id=UCHnyfMqiRRG1u-2MsSQLbXA"/>
+ <id>yt:channel:HnyfMqiRRG1u-2MsSQLbXA</id>
+ <yt:channelId>HnyfMqiRRG1u-2MsSQLbXA</yt:channelId>
+ <title>Veritasium</title>
+ <link rel="alternate" href="https://www.youtube.com/channel/UCHnyfMqiRRG1u-2MsSQLbXA"/>
+ <author><name>Veritasium</name><uri>https://www.youtube.com/channel/UCHnyfMqiRRG1u-2MsSQLbXA</uri></author>
+ <published>2010-07-21T07:18:02+00:00</published>
+ <entry>
+  <id>yt:video:abcDEF12345</id>
+  <yt:videoId>abcDEF12345</yt:videoId>
+  <yt:channelId>HnyfMqiRRG1u-2MsSQLbXA</yt:channelId>
+  <title>The Surprising Physics of Spinning</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=abcDEF12345"/>
+  <author><name>Veritasium</name></author>
+  <published>2026-12-02T15:00:07+00:00</published>
+  <updated>2026-12-03T01:00:00+00:00</updated>
+  <media:group>
+   <media:title>The Surprising Physics of Spinning</media:title>
+   <media:content url="https://www.youtube.com/v/abcDEF12345?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i2.ytimg.com/vi/abcDEF12345/hqdefault.jpg" width="480" height="360"/>
+   <media:description>A video about spinning things. Subscribe for more.</media:description>
+   <media:community><media:starRating count="4200" average="5.00" min="1" max="5"/><media:statistics views="1234567"/></media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:short1234567</id>
+  <yt:videoId>short1234567</yt:videoId>
+  <title>A short</title>
+  <link rel="alternate" href="https://www.youtube.com/shorts/short1234567"/>
+  <published>2026-12-01T15:00:07+00:00</published>
+  <media:group><media:thumbnail url="https://i2.ytimg.com/vi/short1234567/hqdefault.jpg"/><media:community><media:statistics views="10"/></media:community></media:group>
+ </entry>
+</feed>

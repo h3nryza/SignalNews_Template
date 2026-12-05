@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script type="module" src="js/analytics.js"></script>
+  <script type="module" src="js/consent.js"></script>
+  <title>Privacy notice · SignalNews</title>
+  <meta name="description" content="What SignalNews collects, only if you allow it, why, who processes it and how to use your rights under POPIA.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#e9ebee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#07080a" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="preload" href="fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/news.css">
+  <link rel="stylesheet" href="css/privacy.css">
+  <link rel="stylesheet" href="css/consent.css">
+  <script src="js/boot.js"></script>
+  <script type="module" src="js/privacy.js"></script>
+</head>
+<body class="news privacy" data-page="privacy">
+  <a class="skip-link btn" href="#main">Skip to the notice</a>
+
+  <header class="bar">
+    <nav class="bar__nav" aria-label="SignalNews">
+      <a class="bar__brand" href="index.html" aria-label="SignalNews reader"><svg class="brandmark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" class="brandmark__bg"/><path class="brandmark__ink" d="M9 9.5v13M13.5 11h9.5M13.5 16h6.5M13.5 21h9.5"/><circle class="brandmark__dot" cx="23.5" cy="16" r="2.25"/></svg><span>SignalNews</span></a>
+      <a href="index.html">Reader</a>
+      <a href="builder.html">Builder</a>
+      <a href="news.html">News</a>
+      <button class="bar__theme" type="button" data-theme-toggle aria-label="Theme"><svg class="icon theme-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16.5v4"/></svg></button>
+    </nav>
+  </header>
+
+  <div class="page">
+    <header class="intro intro--solo">
+      <h1 class="intro__title">Privacy notice</h1>
+      <p class="intro__desc">Short version: SignalNews has no accounts and collects nothing unless you say yes. If you say yes, it counts visits so the owner can see which features are used.</p>
+    </header>
+
+    <section class="choice" aria-labelledby="choice-h">
+      <h2 class="choice__h" id="choice-h">Your choice</h2>
+      <p class="choice__state" id="choice-state" role="status">Checking your choice</p>
+      <p class="choice__why" id="choice-why"></p>
+      <div class="choice__actions" id="choice-actions"></div>
+      <noscript><p>This control needs JavaScript. Without it, nothing is collected.</p></noscript>
+    </section>
+
+    <main id="main" tabindex="-1" class="doc">
+      <section>
+        <h2>Who is responsible</h2>
+        <p>The responsible party under the Protection of Personal Information Act, 2013 (POPIA) is the owner of this site: the GitHub user <a href="https://github.com/h3nryza">h3nryza</a>. To reach them, <a href="https://github.com/h3nryza/SignalNews/issues">open an issue</a> on the SignalNews repository, or write privately through the repository’s <a href="https://github.com/h3nryza/SignalNews/security/advisories/new">Security tab</a> (private vulnerability reporting). Issues are public, so keep personal information out of them and use the private route for anything sensitive.</p>
+      </section>
+
+      <section>
+        <h2>What is processed, only if you allow it</h2>
+        <p>If you choose <strong>Allow</strong>, Google Analytics, loaded through Google Tag Manager, collects:</p>
+        <ul>
+          <li>the pages you open, and which view you open inside the reader (sent as a virtual page path such as <code>/SignalNews/#/view/briefing</code>);</li>
+          <li>your approximate location, worked out by Google (for example the country or city);</li>
+          <li>your device and browser type;</li>
+          <li>an anonymous client identifier, stored in a cookie on your device.</li>
+        </ul>
+        <p>If you choose <strong>No thanks</strong>, or your browser sends Global Privacy Control, none of this is collected and no Google script is loaded. Ad storage stays off in every case: SignalNews has no ads and does not sell data.</p>
+      </section>
+
+      <section>
+        <h2>What is not collected</h2>
+        <p>SignalNews has no accounts and asks for no name or email address. Your reading state, stars and tags stay in your browser. They leave it only for a sync target you choose yourself: a GitHub Gist under your own account, or your own container.</p>
+      </section>
+
+      <section>
+        <h2>Why</h2>
+        <p>To understand which features people use, so the product can be improved. Nothing else.</p>
+      </section>
+
+      <section>
+        <h2>Who processes it, and where</h2>
+        <p>Google LLC acts as operator for the owner and processes the data in the United States and other countries. That is a cross-border transfer of personal information, which POPIA regulates in section 72 (transborder information flows) of the <a href="https://www.gov.za/documents/protection-personal-information-act">Protection of Personal Information Act 4 of 2013</a>. Because it only happens if you allow it, your consent is the basis for it. Read <a href="https://policies.google.com/privacy">Google’s privacy policy</a> for what Google does with the data.</p>
+      </section>
+
+      <section>
+        <h2>How long it is kept</h2>
+        <p>The retention period is a setting in the site’s Google Analytics property. The owner should set it to the minimum, 2 months. If this matters to you, ask the owner what it is set to today.</p>
+      </section>
+
+      <section>
+        <h2>Cookies</h2>
+        <p>These cookies are set only after you allow analytics, and are removed when you withdraw (best effort: your browser has the final say).</p>
+        <table class="cookies">
+          <thead><tr><th scope="col">Cookie</th><th scope="col">What it does</th><th scope="col">Lasts</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>_ga</code></th><td>Tells one browser from another, anonymously, so visits can be counted.</td><td>Up to 2 years</td></tr>
+            <tr><th scope="row"><code>_ga_&lt;id&gt;</code></th><td>Keeps the session state for the site’s Google Analytics property.</td><td>Up to 2 years</td></tr>
+          </tbody>
+        </table>
+        <p>The reader also keeps your own settings and reading state in your browser’s local storage. That stays on your device and is not sent anywhere unless you set up sync.</p>
+      </section>
+
+      <section>
+        <h2>Your rights under POPIA</h2>
+        <ul>
+          <li><strong>Withdraw consent at any time.</strong> Use the control at the top of this page, or <a href="index.html#/settings">open Settings</a> in the reader and switch off Usage statistics under Privacy. Withdrawing is as easy as allowing. Tracking stops from the next page load, and the analytics cookies are removed.</li>
+          <li><strong>Access, correction or deletion.</strong> You can ask what the owner holds about you, ask for it to be corrected, or ask for it to be deleted. Because the data is anonymous, the owner can only find yours with your client identifier: send the value of your <code>_ga</code> cookie with the request.</li>
+          <li><strong>Object</strong> to the processing.</li>
+          <li><strong>Complain</strong> to the <a href="https://inforegulator.org.za">Information Regulator (South Africa)</a> if you think your information is being handled wrongly.</li>
+        </ul>
+        <p>Make a request through the contact route above.</p>
+      </section>
+
+      <p class="updated">Last updated: <time datetime="2026-12-04">4 December 2026</time></p>
+    </main>
+
+    <footer class="foot">
+      <p>Looking for your news? <a href="index.html">Open the reader</a>. See also <a href="news.html">what’s new</a>.</p>
+    </footer>
+  </div>
+</body>
+</html>

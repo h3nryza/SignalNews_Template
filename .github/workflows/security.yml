@@ -1,0 +1,101 @@
+name: Security
+
+# Secret scanning with two independent tools (Gitleaks, TruffleHog) over the full git history, plus a
+# Trivy scan of the source tree, dependencies and config. The container image is built and scanned in
+# the separate h3nryza/SignalNewsDocker repository.
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Scanners run from pinned artifacts, never from a mutable tag.
+  # Trivy 0.77.0 official image by digest. aquasecurity/trivy-action and setup-trivy had their tags
+  # force-pushed to malware in March 2026 (GHSA-69fq-xp46-6x23), so the action is not used.
+  TRIVY_IMAGE: aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
+  # TruffleHog 3.100.1 official image by digest.
+  TRUFFLEHOG_IMAGE: trufflesecurity/trufflehog@sha256:9c7a8325d43a4af2960d3f21d61a08981d8a1bf0542e007efa2e47097e386452
+  GITLEAKS_VERSION: 8.30.1
+  GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+
+jobs:
+  gitleaks:
+    name: Gitleaks (full history)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install Gitleaks (pinned version and checksum)
+        run: |
+          curl -fsSL -o gitleaks.tgz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  gitleaks.tgz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/gitleaks" && tar -xzf gitleaks.tgz -C "$RUNNER_TEMP/gitleaks" gitleaks
+          rm gitleaks.tgz
+
+      - name: Scan every commit
+        run: '"$RUNNER_TEMP/gitleaks/gitleaks" git --config .gitleaks.toml --redact --no-banner --verbose --exit-code 1 .'
+
+      - name: Scan the working tree
+        run: '"$RUNNER_TEMP/gitleaks/gitleaks" dir --config .gitleaks.toml --redact --no-banner --verbose --exit-code 1 .'
+
+  trufflehog:
+    name: TruffleHog (full history)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Scan every commit (verified and unknown findings fail the job)
+        run: |
+          # safe.directory: the checkout is owned by the runner user, the scanner runs as root
+          docker run --rm -v "$PWD:/repo:ro" \
+            -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0='*' \
+            "$TRUFFLEHOG_IMAGE" \
+            git file:///repo --results=verified,unknown --fail --no-update
+
+  trivy-fs:
+    name: Trivy (source, dependencies, config)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      security-events: write   # upload SARIF to code scanning
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Trivy fs scan (SARIF)
+        run: |
+          docker run --rm -v "$PWD:/work" -w /work "$TRIVY_IMAGE" \
+            fs --scanners vuln,secret,misconfig --ignore-unfixed --severity CRITICAL,HIGH \
+            --ignorefile /work/.trivyignore --format sarif --output /work/trivy-fs.sarif --exit-code 0 /work
+
+      - name: Upload Trivy SARIF
+        if: always() && hashFiles('trivy-fs.sarif') != '' && github.event.pull_request.head.repo.fork != true
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          sarif_file: trivy-fs.sarif
+          category: trivy-fs
+
+      - name: Trivy fs gate (fail on CRITICAL or HIGH with a fix, any secret, any CRITICAL or HIGH misconfiguration)
+        run: |
+          docker run --rm -v "$PWD:/work" -w /work "$TRIVY_IMAGE" \
+            fs --scanners vuln,secret,misconfig --ignore-unfixed --severity CRITICAL,HIGH \
+            --ignorefile /work/.trivyignore --exit-code 1 /work

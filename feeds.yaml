@@ -1,0 +1,165 @@
+# SignalNews subscriptions
+# ------------------------------------------------------------------
+# This is the only file you need to edit. Every change you push to
+# main rebuilds the site; new items are collected once a day.
+# Build this file visually at <your site>/builder.html
+# Full reference: docs/architecture.md (section 2)
+
+settings:
+  title: SignalNews
+  retention_days: 30          # keep 30 or 90 days of items
+  collect_time: "04:00"       # UTC, used by the self-hosted container
+  max_items_per_source: 40
+  transcripts: false          # YouTube blocks transcript downloads from GitHub; set true when self-hosting
+  full_text: false
+  # Set these after you create your repository from the template (see TEMPLATE.md):
+  # site_url: https://your-name.github.io/your-repo/   # your published address
+  # repo: your-name/your-repo                         # your repository as owner/name
+  # gtm_id: GTM-XXXXXXX                               # optional analytics (GTM-… or G-…); loads only on site_url's host
+
+rules:
+  - name: AI
+    match: "\\b(AI|A\\.I\\.|LLMs?|GPT-?\\d*|Claude|OpenAI|Anthropic|Gemini|machine learning)\\b"
+    add_tags: [ai]
+  - name: Security
+    match: "\\b(CVE-\\d+|ransomware|breach|vulnerabilit(y|ies)|zero-day|malware)\\b"
+    add_tags: [security]
+  - name: Markets
+    match: "\\b(JSE|rand|inflation|interest rates?|repo rate|stocks?|markets?)\\b"
+    add_tags: [markets]
+  - name: Breaking news
+    match: "^(breaking|live)\\b"
+    action: highlight
+  - name: No sponsored content
+    match: "\\b(sponsored|advertorial|partner content)\\b"
+    in: title                 # video descriptions often mention sponsors; only hide sponsored headlines
+    action: hide
+
+credibility:
+  trusted: []
+  untrusted: []
+  satire: []
+
+folders:
+  - name: World News
+    tags: [news]
+    sources:
+      - name: BBC World
+        url: https://feeds.bbci.co.uk/news/world/rss.xml
+        tags: [world]
+      - name: The Guardian World
+        url: https://www.theguardian.com/world/rss
+        tags: [world]
+      - name: Al Jazeera
+        url: https://www.aljazeera.com/xml/rss/all.xml
+        tags: [world]
+      - name: NPR News
+        url: https://feeds.npr.org/1001/rss.xml
+        tags: [world, us]
+      - name: Google News - Top stories
+        type: google-news
+        query: "world news"
+        tags: [world]
+    folders:
+      - name: South Africa
+        tags: [south-africa]
+        sources:
+          # News24 blocks automated readers (Cloudflare challenge), so we
+          # follow it through Google News instead.
+          - name: News24 (via Google News)
+            type: google-news
+            query: "site:news24.com"
+          - name: IOL
+            url: https://iol.co.za/rss
+          # SABC's server sends an incomplete TLS certificate chain, so the
+          # direct feed fails on GitHub's runners; follow it via Google News.
+          - name: SABC News (via Google News)
+            type: google-news
+            query: "site:sabcnews.com"
+          - name: GroundUp
+            type: sitemap
+            url: https://www.groundup.org.za/sitemap.xml
+          - name: Daily Maverick
+            url: https://www.dailymaverick.co.za/dmrss/
+          # BusinessTech blocks GitHub's servers (HTTP 403); self-hosted, the
+          # direct feed https://businesstech.co.za/news/feed/ works.
+          - name: BusinessTech (via Google News)
+            type: google-news
+            query: "site:businesstech.co.za"
+            tags: [business]
+
+  - name: Technology
+    tags: [tech]
+    sources:
+      - name: Hacker News
+        type: hackernews
+        query: frontpage
+      - name: The Verge
+        url: https://www.theverge.com/rss/index.xml
+      - name: Ars Technica
+        url: https://feeds.arstechnica.com/arstechnica/index
+      - name: TechCrunch
+        url: https://techcrunch.com/feed/
+      - name: Lobsters
+        url: https://lobste.rs/rss
+        tags: [dev]
+      # Reddit rate-limits shared CI addresses; works better self-hosted:
+      # - name: r/technology
+      #   type: reddit
+      #   subreddit: technology
+    folders:
+      - name: Developer
+        tags: [dev]
+        sources:
+          - name: GitHub Blog
+            url: https://github.blog/feed/
+          - name: Claude Code releases
+            type: github
+            repo: anthropics/claude-code
+            tags: [ai, releases]
+          - name: Simon Willison
+            url: https://simonwillison.net/
+            tags: [ai]
+
+  - name: Business
+    tags: [business]
+    sources:
+      - name: Moneyweb
+        url: https://www.moneyweb.co.za/feed/
+        tags: [south-africa, markets]
+      - name: Google News - JSE
+        type: google-news
+        query: "JSE OR rand OR SARB"
+        tags: [south-africa, markets]
+
+  - name: Video
+    tags: [video]
+    sources:
+      - name: Veritasium
+        type: youtube
+        channel: "@veritasium"
+        tags: [science]
+      - name: Fireship
+        type: youtube
+        channel: "@Fireship"
+        tags: [dev]
+      - name: Kurzgesagt
+        type: youtube
+        channel: "@kurzgesagt"
+        tags: [science]
+
+  - name: Podcasts
+    tags: [podcast]
+    sources:
+      - name: The Daily
+        type: podcast
+        search: "The Daily New York Times"
+        tags: [news]
+      - name: Lex Fridman Podcast
+        type: podcast
+        url: https://lexfridman.com/feed/podcast/
+        tags: [ai, science]
+      - name: Darknet Diaries
+        type: podcast
+        url: https://feeds.megaphone.fm/darknetdiaries
+        tags: [security]

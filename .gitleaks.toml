@@ -1,0 +1,9 @@
+# Extends the default Gitleaks ruleset. Keep allowlists narrow and justified.
+title = "SignalNews gitleaks config"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Impeccable design-tool question seeds: JSON files of the form {\"key\":\"<32 hex chars>\"} that are random identifiers, not credentials. They match the generic-api-key rule on the word 'key'."
+paths = ['''(^|/)\.impeccable/questions/seeds/[0-9a-f]+\.json$''']

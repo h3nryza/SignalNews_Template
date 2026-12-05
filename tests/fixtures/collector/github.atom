@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xml:lang="en-US"><id>tag:github.com,2008:https://github.com/o/r/releases</id><title>Release notes from r</title><link type="text/html" rel="alternate" href="https://github.com/o/r/releases"/>
+<entry><id>tag:github.com,2008:Repository/1/v1.2.0</id><updated>2026-12-02T10:00:00Z</updated><link rel="alternate" type="text/html" href="https://github.com/o/r/releases/tag/v1.2.0"/><title>v1.2.0</title><content type="html">&lt;h2&gt;What's new&lt;/h2&gt;&lt;ul&gt;&lt;li&gt;Faster things&lt;/li&gt;&lt;/ul&gt;</content><author><name>bot</name></author><media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/1?s=60&amp;v=4"/></entry>
+</feed>

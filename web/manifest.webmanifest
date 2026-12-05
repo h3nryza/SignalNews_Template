@@ -1,0 +1,55 @@
+{
+  "name": "SignalNews",
+  "short_name": "SignalNews",
+  "description": "Your read-only news desk: news, video and podcasts with coverage and credibility signals.",
+  "id": "./",
+  "start_url": "./#/view/briefing",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#eff1f4",
+  "theme_color": "#e9ebee",
+  "categories": [
+    "news",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Briefing",
+      "url": "./#/view/briefing"
+    },
+    {
+      "name": "Unread",
+      "url": "./#/view/unread"
+    },
+    {
+      "name": "Listen",
+      "url": "./#/listen"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+name: Weekly newsletter
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write # commit docs/newsletter/
+  actions: write  # dispatch the deploy workflow
+
+concurrency:
+  group: newsletter
+  cancel-in-progress: false
+
+jobs:
+  issue:
+    name: Write last week's issue
+    # Skipped in the template repository itself; runs in every repository created from it.
+    if: github.repository != 'h3nryza/SignalNews_Template'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+
+      - name: Generate the issue
+        run: node scripts/newsletter.mjs --week last
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/newsletter
+          if git diff --cached --quiet; then
+            echo "Newsletter unchanged."
+          else
+            git commit -m "Newsletter: weekly issue"
+            git push origin HEAD:main
+          fi
+
+      - name: Rebuild the site (no new collection)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy.yml --ref main -f collect=false

@@ -1,0 +1,31 @@
+{
+  "name": "signalnews",
+  "version": "1.0.0",
+  "description": "Read-only, YAML-configured news, video and podcast reader that runs on GitHub Pages or as a container.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "collect": "node collector/index.js --config feeds.yaml --out data",
+    "sample": "node scripts/sample-data.mjs --out data",
+    "build": "node scripts/build.mjs",
+    "newsletter": "node scripts/newsletter.mjs",
+    "serve": "node server/index.mjs",
+    "dev": "npm run build && node server/index.mjs --dist dist --no-collect",
+    "test": "node --test --test-reporter=spec \"tests/unit/**/*.test.mjs\"",
+    "test:e2e": "playwright test",
+    "validate": "node collector/index.js --config feeds.yaml --validate"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0",
+    "fast-xml-parser": "^5.12.1",
+    "js-yaml": "^4.1.0",
+    "sanitize-html": "^2.13.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0"
+  }
+}

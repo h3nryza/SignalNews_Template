@@ -1,0 +1,19 @@
+{
+  "telemetry": false,
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "content-hidden-at-rest",
+        "value": "*",
+        "files": [
+          "builder.html",
+          "web/builder.html"
+        ],
+        "createdAt": "2026-12-04T04:18:29.085Z",
+        "reason": "Ahsoka Tano (design): on phones the feeds.yaml preview is a closed bottom sheet (.output, visibility hidden until the Preview action opens it, covered by e2e builder tests); it is a dialog at rest, not a failed reveal"
+      }
+    ]
+  }
+}
